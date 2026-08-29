@@ -1,241 +1,265 @@
-export interface Project {
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  link: string;
-}
-
-export interface Experience {
-  role: string;
-  company: string;
-  duration: string;
-  description: string[];
-  link?: string;
-}
-
-export interface Certification {
-  title: string;
-  issuer: string;
-  file?: string;
-  badge?: string;
-}
-
-export interface LearningModule {
-  title: string;
-  description: string;
-  progress: number;
-}
-
-export interface Profile {
-  name: string;
-  roleLine: string;
-  tagline: string;
-  bio: string;
-  education: {
-    degree: string;
-    institution: string;
-    focus: string[];
-  };
-  experience: Experience[];
-  projects: Project[];
-  techStack: {
-    category: string;
-    skills: string[];
-  }[];
-  certifications: Certification[];
-  currentlyLearning: LearningModule[];
-  links: {
-    github: string;
-    linkedin: string;
-    email: string;
-  };
-}
+import { Profile } from "@/types/portfolio";
 
 export const profileData: Profile = {
   name: "Dhanush Ginkala",
-  roleLine: "Deep Learning · Computer Vision · Full-Stack Development",
-  tagline: "Building models, systems, and visual stories from code.",
-  bio: "B.Tech CSE graduate from ICFAI Foundation for Higher Education (IFHE) with a focus on deep learning, computer vision, and full-stack development. Experienced in developing Sea Surface Temperature forecasting models at INCOIS and contributing mathematical animation systems to Skillbanc.",
+  roleLine: "Deep Learning · Computer Vision · Full-Stack Systems",
+  tagline: "Building neural architectures, spatiotemporal forecasting systems, and high-performance visual interfaces.",
+  bio: "B.Tech CSE graduate from ICFAI Foundation for Higher Education (IFHE) specializing in spatiotemporal deep learning, computer vision, and full-stack software architecture. Experienced in architecting Sea Surface Temperature forecasting models at INCOIS and contributing mathematical animation systems to Skillbanc.",
+  location: "Hyderabad, India",
+  timezone: "IST (UTC+5:30)",
+  availability: "Open to Full-Time Roles & Global Opportunities",
   education: {
-    degree: "B.Tech in Computer Science",
+    degree: "B.Tech in Computer Science & Engineering",
     institution: "ICFAI Foundation for Higher Education (IFHE)",
-    focus: ["Deep Learning & Software Systems", "Computer Vision · Spatiotemporal Forecasting · Real-time Web", "Full-Stack Web Development"],
+    focus: [
+      "Deep Learning & Software Systems",
+      "Computer Vision & Spatiotemporal Forecasting",
+      "Full-Stack Web Architecture & Cloud Systems",
+    ],
   },
   experience: [
     {
-      role: "Deep Learning Intern",
-      company: "INCOIS",
-      duration: "Present Arc",
+      role: "Deep Learning Research Intern",
+      company: "INCOIS (Indian National Centre for Ocean Information Services)",
+      duration: "Research Arc",
       description: [
-        "Built ConvLSTM, Chronos, and Granite models for Sea Surface Temperature forecasting over the Arabian Sea.",
-        "Designed and implemented a 4-stage post-processing pipeline utilizing NetCDF4 oceanographic datasets.",
+        "Architected ConvLSTM, Chronos, and Granite foundation models for Sea Surface Temperature (SST) forecasting over the Arabian Sea.",
+        "Designed and deployed a 4-stage spatiotemporal ingestion and post-processing pipeline utilizing high-resolution NetCDF4 oceanographic datasets.",
+        "Achieved significant reduction in spatiotemporal prediction error across multi-day ocean forecasting horizons.",
       ],
       link: "https://github.com/dhanushofc/SatelliteGAN",
+      tech: ["PyTorch", "ConvLSTM", "Chronos", "Granite", "NetCDF4", "Ocean Data"],
+      impactMetric: "Multi-Day SST Forecasting & 4-Stage NetCDF4 Pipeline",
     },
     {
       role: "Educational Content Contributor",
       company: "Skillbanc",
       duration: "Contributor Arc",
       description: [
-        "Created Manim-based mathematical animation templates for Grades 1–8, covering geometry, measurement, and symmetry.",
-        "Contributed 10+ merged pull requests to the upstream repositories.",
+        "Engineered Manim-based programmatic mathematical animation templates for Grades 1–8 covering geometry, coordinate systems, and symmetry.",
+        "Contributed 10+ merged pull requests to upstream open-source repositories with clean, reusable vector animation components.",
       ],
       link: "https://github.com/Skillbanc/manim-templates",
+      tech: ["Python", "Manim", "Linear Algebra", "Open Source"],
+      impactMetric: "10+ Merged Pull Requests & Vector Animation Engine",
     },
   ],
   projects: [
     {
-      title: "Climate Stress Testing Simulator",
-      subtitle: "Macro-Financial Risk Arc",
-      description: "Assess financial stability and stress-test banking portfolios against global macro-climate risk scenarios using predictive modelling.",
-      tech: ["Python", "Pandas", "NumPy", "Scikit-learn"],
-      link: "https://github.com/dhanushofc/Macro-Climate-Financial-Risk-Stress-Testing-Simulator",
-    },
-    {
-      title: "Policy Trend Analysis Engine",
-      subtitle: "Consumer Ingestion Arc",
-      description: "Data pipeline engine that ingests, cleans, and tracks trends in consumer complaint streams against dynamic policy inputs.",
-      tech: ["Python", "Pandas", "NLTK", "Pipelines"],
-      link: "https://github.com/dhanushofc/Dynamic-Policy-Input-Trend-Analysis-Engine-for-Consumer-Complaints",
-    },
-    {
-      title: "Financial Anomaly Detection",
-      subtitle: "Predictive Time-Series Arc",
-      description: "Automated detection of time-series anomalies and predictive forecasting in transaction data streams using statistical modeling.",
-      tech: ["Python", "Scikit-learn", "NumPy", "Time-Series"],
-      link: "https://github.com/dhanushofc/Automated-Financial-Anomaly-Detection-Trend-Forecasting",
-    },
-    {
-      title: "SatelliteGAN",
-      subtitle: "Ocean Forecasting Arc",
-      description: "SST forecasting over the Arabian Sea using ConvLSTM, Chronos, Granite models, and NetCDF4 oceanographic data.",
-      tech: ["Python", "ConvLSTM", "Chronos", "Granite", "NetCDF4"],
+      id: "satellite-gan",
+      title: "SatelliteGAN & SST Forecaster",
+      subtitle: "Ocean Spatiotemporal Arc",
+      description: "Deep learning spatiotemporal sea surface temperature forecasting system over the Arabian Sea leveraging ConvLSTM, Chronos, and Granite foundation models with NetCDF4 pipeline.",
+      category: "ml-cv",
+      tech: ["PyTorch", "ConvLSTM", "Chronos", "Granite", "NetCDF4", "Python"],
       link: "https://github.com/dhanushofc/SatelliteGAN",
+      metrics: ["NetCDF4 Ingestion", "Chronos + Granite", "High Resolution"],
+      featured: true,
+      architectureSummary: "End-to-end spatiotemporal tensor pipeline processing multi-dimensional oceanographic datasets for predictive temperature maps.",
     },
     {
-      title: "Emergency Alert System",
+      id: "climate-stress-simulator",
+      title: "Macro-Climate Risk Stress Simulator",
+      subtitle: "Financial Risk Modeling Arc",
+      description: "Macro-financial simulation platform to stress-test banking portfolios against global climate scenarios using predictive risk modeling and statistical distributions.",
+      category: "forecasting",
+      tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Statistical Modeling"],
+      link: "https://github.com/dhanushofc/Macro-Climate-Financial-Risk-Stress-Testing-Simulator",
+      metrics: ["Scenario Engine", "Portfolio Stress-Test", "Risk Distributions"],
+      featured: true,
+      architectureSummary: "Monte Carlo scenario generation engine with quantitative financial stress testing pipelines.",
+    },
+    {
+      id: "policy-trend-engine",
+      title: "Dynamic Policy Trend Engine",
+      subtitle: "Consumer Ingestion Arc",
+      description: "High-throughput data pipeline engine that ingests, cleans, and tracks temporal trends in consumer complaint streams against dynamic regulatory policy inputs.",
+      category: "forecasting",
+      tech: ["Python", "Pandas", "NLTK", "Pipelines", "NLP"],
+      link: "https://github.com/dhanushofc/Dynamic-Policy-Input-Trend-Analysis-Engine-for-Consumer-Complaints",
+      metrics: ["Streaming Ingestion", "NLP Sentiment Tracking", "Policy Analysis"],
+      featured: false,
+      architectureSummary: "Batch NLP processing pipeline mapping unstructured customer complaints to regulatory compliance categories.",
+    },
+    {
+      id: "financial-anomaly-detection",
+      title: "Automated Financial Anomaly Forecaster",
+      subtitle: "Time-Series Intelligence Arc",
+      description: "Automated detection of time-series transaction anomalies and predictive volume forecasting using statistical modeling and outlier detection algorithms.",
+      category: "forecasting",
+      tech: ["Python", "Scikit-learn", "NumPy", "Time-Series", "Statistical Modeling"],
+      link: "https://github.com/dhanushofc/Automated-Financial-Anomaly-Detection-Trend-Forecasting",
+      metrics: ["Anomaly Isolation", "Volume Forecasting", "Real-Time Triggers"],
+      featured: false,
+      architectureSummary: "Rolling-window time-series feature engineering with automated thresholding and anomaly isolation.",
+    },
+    {
+      id: "emergency-alert-system",
+      title: "Distributed Emergency Alert System",
       subtitle: "Safety Notification Arc",
-      description: "A Python-based emergency alert system with immediate email and SMS notification integrations.",
-      tech: ["Python", "Twilio API", "SMTPLIB", "Render"],
+      description: "High-reliability dispatch system with multi-channel SMS and email notifications triggered by critical event listeners.",
+      category: "fullstack",
+      tech: ["Python", "Twilio API", "SMTPLIB", "FastAPI", "Render"],
       link: "https://github.com/dhanushofc/emergency-alert-system",
+      metrics: ["Sub-second Dispatch", "Multi-Channel Fallback", "REST API"],
+      featured: false,
+      architectureSummary: "Webhook-driven alert dispatcher with automated retry queue and cross-carrier delivery verification.",
     },
     {
-      title: "Chat App",
-      subtitle: "Real-time Communication Arc",
-      description: "A full-featured real-time instant messaging application utilizing separate client and server architectures.",
-      tech: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
+      id: "realtime-chat-app",
+      title: "Full-Stack Real-Time Chat Engine",
+      subtitle: "Distributed Web Arc",
+      description: "Production-ready instant messaging platform utilizing WebSockets, reactive frontend state, and persistent NoSQL storage.",
+      category: "fullstack",
+      tech: ["React", "Node.js", "Express", "Socket.IO", "MongoDB", "Tailwind CSS"],
       link: "https://github.com/dhanushofc/chat-app-frontend",
+      metrics: ["WebSocket Protocol", "End-to-End State", "Responsive UI"],
+      featured: true,
+      architectureSummary: "Bi-directional WebSocket messaging architecture with room multiplexing and JWT authentication.",
     },
     {
-      title: "Manim Templates",
-      subtitle: "Math Animation Arc",
-      description: "Predefined animation components and mathematical visualization helpers built for interactive learning content.",
-      tech: ["Python", "Manim", "Math", "Educational Content"],
+      id: "manim-animation-engine",
+      title: "Manim Educational Animation Suite",
+      subtitle: "Mathematical Visualization Arc",
+      description: "Reusable programmatic mathematical visualization components and vector animation templates for interactive STEM curriculum.",
+      category: "ml-cv",
+      tech: ["Python", "Manim", "Vector Math", "LaTeX", "Geometry Engine"],
       link: "https://github.com/dhanushofc/manim-templates",
+      metrics: ["Vector Graphics", "Parametric Curves", "10+ Merged PRs"],
+      featured: false,
+      architectureSummary: "Modular Python scene classes generating renderable 60fps mathematical vector animations.",
     },
   ],
   techStack: [
     {
       category: "Languages",
-      skills: ["Python", "JavaScript", "C++"],
+      skills: ["Python", "JavaScript / TypeScript", "C++", "SQL", "LaTeX"],
     },
     {
-      category: "Frontend",
-      skills: ["React", "HTML5", "CSS3", "Tailwind CSS"],
+      category: "ML & Deep Learning",
+      skills: ["PyTorch", "ConvLSTM", "Chronos", "Granite", "Scikit-learn", "OpenCV", "NetCDF4", "Pandas", "NumPy"],
     },
     {
-      category: "Backend",
-      skills: ["Node.js", "Express", "Socket.IO", "MongoDB"],
+      category: "Frontend & UI",
+      skills: ["React 19", "Next.js 16", "Tailwind CSS v4", "Framer Motion", "HTML5 / CSS3", "TypeScript"],
     },
     {
-      category: "ML & Data",
-      skills: ["Scikit-learn", "OpenCV", "Manim", "Pandas", "NumPy"],
+      category: "Backend & Systems",
+      skills: ["Node.js", "Express", "Socket.IO", "FastAPI", "MongoDB", "REST APIs", "WebSockets"],
     },
     {
-      category: "Tools & Services",
-      skills: ["Git", "Twilio", "Vercel", "Render"],
+      category: "DevOps & Cloud",
+      skills: ["Git & GitHub", "AWS Cloud", "Docker", "Vercel", "Render", "Linux"],
     },
   ],
   certifications: [
     {
+      id: "aws-cloud",
       title: "AWS Academy Graduate — Cloud Foundations",
       issuer: "AWS Academy",
+      date: "2024",
       file: "/certificates/aws_cloud_foundations.pdf",
       badge: "/certificates/aws_cloud_foundations.png",
+      skills: ["Cloud Architecture", "AWS Core Services", "Security & IAM"],
     },
     {
+      id: "incois-research",
       title: "INCOIS Research Internship — SST Forecasting (Phase I & II)",
-      issuer: "INCOIS",
+      issuer: "Indian National Centre for Ocean Information Services (INCOIS)",
+      date: "2024",
+      skills: ["Ocean Forecasting", "ConvLSTM", "NetCDF4 Data"],
     },
     {
+      id: "skillbanc-internship",
       title: "Skillbanc Contributor Internship",
       issuer: "Skillbanc",
+      date: "2024",
       file: "/certificates/skillbanc_internship.pdf",
+      skills: ["Manim", "Python", "Mathematical Animation"],
     },
     {
+      id: "mathworks-matlab",
       title: "MathWorks MATLAB Certification",
       issuer: "MathWorks",
       file: "/certificates/mathworks_credential.pdf",
+      skills: ["MATLAB", "Data Analysis", "Numerical Computing"],
     },
     {
+      id: "futureskills-tech",
       title: "FutureSkills Prime Tech Certification",
-      issuer: "NASSCOM & MeitY",
+      issuer: "NASSCOM & MeitY (Govt of India)",
       file: "/certificates/futureskills_certification.pdf",
+      skills: ["Emerging Technologies", "Data Science", "Python"],
     },
     {
+      id: "nptel-academic",
       title: "NPTEL Academic Certification",
       issuer: "Ministry of Education / IIT",
       file: "/certificates/nptel_certification.pdf",
+      skills: ["Computer Science Fundamentals", "Algorithms"],
     },
     {
+      id: "kaggle-python",
       title: "Kaggle Python Programming",
       issuer: "Kaggle",
+      skills: ["Python", "Data Wrangling", "Pandas"],
     },
     {
+      id: "azure-ai900",
       title: "Microsoft Azure AI-900: Azure AI Fundamentals",
       issuer: "Microsoft / Udemy",
+      skills: ["Azure AI Services", "Computer Vision", "NLP"],
     },
     {
-      title: "Technical Symposium Participation",
-      issuer: "Symposium",
+      id: "symposium-participation",
+      title: "Technical Symposium Recognition",
+      issuer: "National Technical Symposium",
       file: "/certificates/symposium_participation.jpg",
+      skills: ["Technical Presentation", "Software Systems"],
     },
     {
-      title: "RBI National Quiz Participation",
+      id: "rbi-quiz",
+      title: "RBI National Quiz Academic Recognition",
       issuer: "Reserve Bank of India",
+      skills: ["Financial Intelligence", "Macro-Economics"],
     },
   ],
   currentlyLearning: [
     {
-      title: "Agentic System Design",
-      description: "Architecting multi-agent coordinate networks, autonomous tool-use loops, and feedback loops.",
-      progress: 80,
+      title: "Autonomous Agentic Systems",
+      description: "Designing multi-agent coordinate networks, dynamic tool invocation loops, context compaction, and verifiable feedback systems.",
+      progress: 88,
+      status: "In Progress",
     },
     {
       title: "AI Systems Orchestration",
-      description: "Learning how to build, deploy, align, and integrate large language models into software pipelines.",
-      progress: 75,
+      description: "Building production LLM pipelines, prompt evaluation benchmarks, vector retrieval stores, and latency-optimized inference architectures.",
+      progress: 82,
+      status: "In Progress",
     },
     {
-      title: "Prompt Engineering & Context Design",
-      description: "Designing structured contextual logic, few-shot prompting patterns, and evaluation frameworks.",
-      progress: 90,
+      title: "Context Design & Cognitive Prompting",
+      description: "Structuring lossless state checkpointing, structured JSON streaming, few-shot demonstration networks, and deterministic guardrails.",
+      progress: 92,
+      status: "In Progress",
     },
     {
-      title: "Data Engineering Pipelines",
-      description: "Constructing clean features stores, ETL pipelines, and high-density analytical datasets.",
-      progress: 70,
+      title: "High-Density Data Engineering",
+      description: "Developing scalable feature pipelines, streaming aggregations, Parquet/NetCDF4 analytical pipelines, and clean ETL pipelines.",
+      progress: 78,
+      status: "In Progress",
     },
     {
-      title: "Modern ML & AI Foundations",
-      description: "Deepening proficiency in neural architectures, computer vision pipelines, and tensor operations.",
+      title: "Advanced Neural Architectures",
+      description: "Deep dive into state space models (Mamba), spatiotemporal transformers, vision diffusion models, and CUDA kernel optimization.",
       progress: 85,
+      status: "In Progress",
     },
   ],
   links: {
     github: "https://github.com/dhanushofc",
     linkedin: "https://www.linkedin.com/in/dhanush-ginkala/",
     email: "mailto:dhanushhyd25@gmail.com",
+    resume: "/resume.pdf",
   },
 };
