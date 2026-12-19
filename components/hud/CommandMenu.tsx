@@ -32,7 +32,6 @@ export default function CommandMenu({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input when opened
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => inputRef.current?.focus(), 50);
@@ -57,92 +56,118 @@ export default function CommandMenu({
     }
   }, []);
 
-  const jumpTo = useCallback((id: string) => {
-    handleClose();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [handleClose]);
+  const jumpTo = useCallback(
+    (id: string) => {
+      handleClose();
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    [handleClose]
+  );
 
   const commands: CommandItem[] = useMemo(() => {
     const navItems: CommandItem[] = [
       {
         id: "nav-hero",
-        title: "Scene 01: Introduction & Mission",
+        title: "Introduction",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-blue" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("intro"),
         keywords: ["hero", "home", "top", "start"],
       },
       {
         id: "nav-about",
-        title: "Scene 02: Character Profile & Bio",
+        title: "01 — Profile & Credentials",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-pink" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("about"),
-        keywords: ["about", "bio", "education", "profile", "loadout"],
+        keywords: ["about", "bio", "education", "profile", "cgpa"],
+      },
+      {
+        id: "nav-research",
+        title: "02 — Research (INCOIS SST Forecasting)",
+        category: "Navigation",
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
+        action: () => jumpTo("research"),
+        keywords: ["research", "incois", "sst", "granite", "convlstm", "rmse", "argo"],
       },
       {
         id: "nav-experience",
-        title: "Scene 03: Experience & Research Arc",
+        title: "03 — Experience",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-mauve" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("experience"),
         keywords: ["experience", "work", "incois", "skillbanc", "internship"],
       },
       {
         id: "nav-projects",
-        title: "Scene 04: Featured Projects Dossier",
+        title: "04 — Projects",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-peach" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("projects"),
-        keywords: ["projects", "code", "satellitegan", "forecasting", "stress testing"],
+        keywords: ["projects", "code", "satellitegan", "hermes", "chat", "manim"],
       },
       {
         id: "nav-stack",
-        title: "Scene 05: System Loadout & Tech Stack",
+        title: "05 — Technical Stack",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-green" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("techstack"),
         keywords: ["skills", "stack", "languages", "python", "pytorch", "react"],
       },
       {
         id: "nav-upgrades",
-        title: "Scene 05.5: Live Upgrades (Currently Learning)",
+        title: "06 — Current Build",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-sky" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("upgrades"),
-        keywords: ["learning", "agentic", "orchestration", "upgrades"],
+        keywords: ["build", "current", "hermes", "agents"],
       },
       {
         id: "nav-contact",
-        title: "Scene 06: Contact & Direct Connect",
+        title: "07 — Contact",
         category: "Navigation",
-        icon: <ArrowRight className="w-4 h-4 text-ctp-yellow" />,
+        icon: <ArrowRight className="w-4 h-4 text-muted" />,
         action: () => jumpTo("contact"),
         keywords: ["contact", "email", "reach out", "hire"],
       },
     ];
 
-    const projectItems: CommandItem[] = profileData.projects.map((p) => ({
-      id: `proj-${p.id}`,
-      title: `${p.title} (${p.subtitle})`,
-      category: "Projects",
-      icon: <FileText className="w-4 h-4 text-ctp-blue" />,
-      action: () => {
-        handleClose();
-        window.open(p.link, "_blank", "noopener,noreferrer");
-      },
-      keywords: [p.title, p.subtitle, ...p.tech, p.category],
-    }));
+    const projectItems: CommandItem[] = profileData.projects
+      .filter((p) => Boolean(p.link))
+      .map((p) => ({
+        id: `proj-${p.id}`,
+        title: `${p.title} (${p.subtitle})`,
+        category: "Projects",
+        icon: <FileText className="w-4 h-4 text-muted" />,
+        action: () => {
+          handleClose();
+          if (p.link) {
+            window.open(p.link, "_blank", "noopener,noreferrer");
+          }
+        },
+        keywords: [p.title, p.subtitle, ...p.tech, p.category],
+      }));
 
     const linkItems: CommandItem[] = [
+      {
+        id: "link-resume",
+        title: "Open Printable Resume (/resume)",
+        category: "Social & Links",
+        icon: <FileText className="w-4 h-4 text-muted" />,
+        action: () => {
+          handleClose();
+          window.location.href = "/resume";
+        },
+        keywords: ["resume", "cv", "pdf", "print"],
+      },
       {
         id: "link-github",
         title: "Open GitHub Profile",
         category: "Social & Links",
-        icon: <GithubIcon className="w-4 h-4 text-ctp-text" />,
+        icon: <GithubIcon className="w-4 h-4 text-muted" />,
         action: () => {
           handleClose();
           window.open(profileData.links.github, "_blank", "noopener,noreferrer");
@@ -153,7 +178,7 @@ export default function CommandMenu({
         id: "link-linkedin",
         title: "Open LinkedIn Profile",
         category: "Social & Links",
-        icon: <LinkedinIcon className="w-4 h-4 text-ctp-blue" />,
+        icon: <LinkedinIcon className="w-4 h-4 text-muted" />,
         action: () => {
           handleClose();
           window.open(profileData.links.linkedin, "_blank", "noopener,noreferrer");
@@ -162,9 +187,9 @@ export default function CommandMenu({
       },
       {
         id: "link-email",
-        title: "Copy Email (dhanushhyd25@gmail.com)",
+        title: "Copy Email (dhanush4edu@gmail.com)",
         category: "Social & Links",
-        icon: <Mail className="w-4 h-4 text-ctp-peach" />,
+        icon: <Mail className="w-4 h-4 text-muted" />,
         action: () => {
           handleClose();
           if (onCopyEmail) onCopyEmail();
@@ -176,28 +201,28 @@ export default function CommandMenu({
     const actionItems: CommandItem[] = [
       {
         id: "act-theme",
-        title: "Toggle Theme (Mocha / Latte)",
+        title: "Toggle Theme (INK_DARK / INK_LIGHT)",
         category: "Actions",
-        icon: <Sun className="w-4 h-4 text-ctp-peach" />,
+        icon: <Sun className="w-4 h-4 text-muted" />,
         action: () => {
           toggleTheme();
           handleClose();
         },
-        keywords: ["theme", "dark", "light", "mode", "color"],
+        keywords: ["theme", "dark", "light", "mode", "ink"],
       },
     ];
 
     if (onOpenTerminal) {
       actionItems.push({
         id: "act-terminal",
-        title: "Launch Interactive Terminal Dossier",
+        title: "Launch Interactive Terminal",
         category: "Actions",
-        icon: <Terminal className="w-4 h-4 text-ctp-green" />,
+        icon: <Terminal className="w-4 h-4 text-muted" />,
         action: () => {
           handleClose();
           onOpenTerminal();
         },
-        keywords: ["terminal", "cli", "command line", "easter egg", "shell"],
+        keywords: ["terminal", "cli", "command line", "shell"],
       });
     }
 
@@ -215,7 +240,6 @@ export default function CommandMenu({
     );
   }, [commands, query]);
 
-  // Keyboard navigation inside menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -247,50 +271,46 @@ export default function CommandMenu({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-ctp-crust/80 backdrop-blur-md"
+            className="fixed inset-0 bg-base/85"
           />
 
-          {/* Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -10 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="relative w-full max-w-xl bg-ctp-surface0/95 border-2 border-ctp-surface1 rounded-2xl shadow-2xl overflow-hidden z-10 manga-border"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="relative w-full max-w-xl bg-surface border border-border rounded-[4px] overflow-hidden z-10"
           >
-            {/* Search Input Bar */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-ctp-surface1/60 bg-ctp-mantle/80">
-              <Search className="w-5 h-5 text-ctp-mauve shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-border-subtle bg-surface-2">
+              <Search className="w-4 h-4 text-muted shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="Type a scene, project, skill, or action..."
+                placeholder="Jump to a section, project, or action..."
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                className="w-full bg-transparent text-ctp-text placeholder-ctp-overlay1 font-sans text-sm focus:outline-none"
+                className="w-full bg-transparent text-fg placeholder:text-muted font-sans text-[14px] focus:outline-none"
               />
               <button
                 onClick={handleClose}
-                className="font-mono text-[10px] text-ctp-overlay0 hover:text-ctp-text px-2 py-0.5 rounded bg-ctp-surface1/50 border border-ctp-surface1 cursor-pointer"
+                className="font-mono text-[11px] text-muted hover:text-fg px-2 py-0.5 rounded-[4px] bg-surface border border-border-subtle cursor-pointer"
               >
                 ESC
               </button>
             </div>
 
-            {/* List */}
-            <div className="max-h-[60vh] overflow-y-auto p-2 manga-scrollbar">
+            <div className="max-h-[60vh] overflow-y-auto p-2 dossier-scrollbar">
               {filteredCommands.length === 0 ? (
-                <div className="py-12 text-center text-ctp-subtext0 font-mono text-xs">
-                  NO_MATCHING_COMMANDS_FOUND
+                <div className="py-10 text-center text-muted font-mono text-[12px]">
+                  No matching commands
                 </div>
               ) : (
                 categories.map((cat) => {
@@ -299,10 +319,10 @@ export default function CommandMenu({
 
                   return (
                     <div key={cat} className="mb-3 last:mb-0">
-                      <div className="px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-ctp-sky/80 font-bold">
-                        {"// "}{cat}
+                      <div className="px-3 py-1 font-mono text-[11px] uppercase tracking-[0.09em] text-muted">
+                        {cat}
                       </div>
-                      <div className="space-y-1 mt-1">
+                      <div className="space-y-0.5 mt-1">
                         {itemsInCat.map((item) => {
                           const flatIndex = filteredCommands.indexOf(item);
                           const isSelected = flatIndex === selectedIndex;
@@ -312,10 +332,10 @@ export default function CommandMenu({
                               key={item.id}
                               onClick={item.action}
                               onMouseEnter={() => setSelectedIndex(flatIndex)}
-                              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-sans text-xs transition-all text-left cursor-pointer ${
+                              className={`w-full flex items-center justify-between px-3 py-2 rounded-[4px] font-sans text-[13px] transition-colors text-left cursor-pointer ${
                                 isSelected
-                                  ? "bg-ctp-blue/15 text-ctp-blue border border-ctp-blue/30 font-medium"
-                                  : "text-ctp-text hover:bg-ctp-surface1/40"
+                                  ? "bg-accent-subtle text-accent font-medium"
+                                  : "text-fg hover:bg-surface-2"
                               }`}
                             >
                               <div className="flex items-center gap-2.5 truncate">
@@ -323,7 +343,7 @@ export default function CommandMenu({
                                 <span className="truncate">{item.title}</span>
                               </div>
                               {isSelected && (
-                                <CornerDownLeft className="w-3.5 h-3.5 text-ctp-blue shrink-0 ml-2" />
+                                <CornerDownLeft className="w-3.5 h-3.5 text-accent shrink-0 ml-2" />
                               )}
                             </button>
                           );
@@ -335,14 +355,13 @@ export default function CommandMenu({
               )}
             </div>
 
-            {/* Footer Hints */}
-            <div className="px-4 py-2 bg-ctp-mantle/90 border-t border-ctp-surface1/60 flex items-center justify-between font-mono text-[10px] text-ctp-overlay1 select-none">
+            <div className="px-4 py-2 bg-surface-2 border-t border-border-subtle flex items-center justify-between font-mono text-[11px] text-muted select-none">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Select</span>
                 <span>ESC Close</span>
               </div>
-              <span className="text-ctp-mauve font-bold">COMMAND_PALETTE // v2.0</span>
+              <span>COMMAND MENU</span>
             </div>
           </motion.div>
         </div>

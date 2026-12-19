@@ -1,22 +1,131 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { profileData } from "@/data/profile";
-import MangaCard from "./ui/MangaCard";
-import Badge from "./ui/Badge";
 import { GithubIcon } from "./ui/Icons";
 import SSTVisualizer from "./interactive/SSTVisualizer";
 import ManimVisualizer from "./interactive/ManimVisualizer";
-import { ProjectCategory } from "@/types/portfolio";
-import { Code2, ExternalLink, Sparkles, Filter } from "lucide-react";
+import SectionHeader from "./SectionHeader";
+import { ProjectCategory, ProjectItem } from "@/types/portfolio";
+import { ExternalLink, Play } from "lucide-react";
 
 const categoryFilters: { key: ProjectCategory; label: string }[] = [
-  { key: "all", label: "ALL DOSSIERS" },
+  { key: "all", label: "ALL" },
+  { key: "agents", label: "AGENTS & AUTOMATION" },
   { key: "ml-cv", label: "DEEP LEARNING & CV" },
   { key: "forecasting", label: "TIME-SERIES & RISK" },
   { key: "fullstack", label: "FULL-STACK SYSTEMS" },
 ];
+
+const categoryLabels: Record<ProjectCategory, string> = {
+  all: "All",
+  agents: "Agents",
+  "ml-cv": "Deep Learning & CV",
+  forecasting: "Time-Series & Risk",
+  fullstack: "Full-Stack",
+};
+
+function ProjectCard({
+  proj,
+  className = "",
+}: {
+  proj: ProjectItem;
+  className?: string;
+}) {
+  return (
+    <article
+      className={`bg-surface border border-border rounded-[4px] p-4 flex flex-col justify-between ${className}`}
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-[0.09em] text-muted">
+            {categoryLabels[proj.category]} · {proj.subtitle}
+          </span>
+        </div>
+
+        <h3 className="font-sans text-fg mb-1.5">{proj.title}</h3>
+
+        <p className="text-[14px] leading-[1.5] text-fg max-w-[68ch] mb-2.5">
+          {proj.description}
+        </p>
+
+        {proj.architectureSummary && (
+          <div className="px-2.5 py-1.5 mb-2.5 bg-surface-2 border-l-2 border-border rounded-r-[4px] font-mono text-[11px] text-muted leading-[1.4]">
+            {proj.architectureSummary}
+          </div>
+        )}
+
+        {proj.metrics && proj.metrics.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-2.5">
+            {proj.metrics.map((metric, i) => (
+              <span key={i} className="tag-neutral">
+                {metric}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {proj.id === "satellite-gan" && <SSTVisualizer />}
+        {proj.id === "manim-animation-engine" && (
+          <div className="self-start">
+            <ManimVisualizer />
+          </div>
+        )}
+      </div>
+
+      <div>
+        <div className="flex flex-wrap gap-1.5 mb-2.5 pt-2.5 border-t border-border-subtle">
+          {proj.tech.map((t, i) => (
+            <span key={i} className="tag-neutral">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {(proj.link || proj.demoUrl || proj.demoVideoUrl) && (
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[12px]">
+            {proj.link && (
+              <a
+                href={proj.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover transition-colors font-medium"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>Repository</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+
+            {proj.demoUrl && (
+              <a
+                href={proj.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-accent hover:text-accent-hover transition-colors font-medium"
+              >
+                <span>Live Preview</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+
+            {proj.demoVideoUrl && (
+              <a
+                href={proj.demoVideoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-muted hover:text-accent transition-colors"
+              >
+                <Play className="w-3 h-3" />
+                <span>Demo video</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
@@ -27,44 +136,40 @@ export default function Projects() {
     return projects.filter((p) => p.category === activeCategory);
   }, [projects, activeCategory]);
 
+  // On "all", pair SatelliteGAN (1.2fr) with stacked Hermes + WiFi IoT Car (0.8fr),
+  // leaving 6 remaining projects in 3 balanced 2-column rows.
+  const satellite = filteredProjects.find((p) => p.id === "satellite-gan");
+  const hermes = filteredProjects.find((p) => p.id === "hermes-agent");
+  const wifiCar = filteredProjects.find((p) => p.id === "wifi-iot-car");
+  const useFeaturedLayout =
+    activeCategory === "all" && Boolean(satellite && hermes && wifiCar);
+
+  const restProjects = useFeaturedLayout
+    ? filteredProjects.filter(
+        (p) => p.id !== "satellite-gan" && p.id !== "hermes-agent" && p.id !== "wifi-iot-car"
+      )
+    : filteredProjects;
+
   return (
-    <section id="projects" className="py-24 px-6 max-w-6xl mx-auto relative">
-      {/* Outlined Japanese Katakana SFX - Baan (Dramatic Impact) */}
-      <div
-        className="absolute right-12 top-20 font-display text-5xl font-black text-transparent select-none rotate-[-12deg] opacity-25 pointer-events-none tracking-widest hidden md:block"
-        style={{ WebkitTextStroke: "1px var(--ctp-sky)" }}
-      >
-        バーン!
-      </div>
+    <section id="projects" className="section scroll-mt-24 px-5 md:px-6 max-w-[1080px] mx-auto">
+      <SectionHeader
+        number="04"
+        label="PROJECTS"
+        title="Projects"
+      />
 
-      {/* Chapter header */}
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="font-mono text-xs uppercase tracking-widest text-ctp-mauve border-b border-ctp-overlay0/40 pb-2 mb-8 w-56 flex items-center gap-2"
-      >
-        <Code2 className="w-3.5 h-3.5 text-ctp-pink" />
-        <span>SCENE 04 // FEATURED_PROJECTS</span>
-      </motion.div>
-
-      {/* Filter Tabs HUD */}
-      <div className="flex flex-wrap items-center gap-2 mb-12">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] text-ctp-subtext0 mr-2 uppercase tracking-wider hidden sm:flex">
-          <Filter className="w-3.5 h-3.5 text-ctp-sky" />
-          <span>FILTER:</span>
-        </div>
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap items-center gap-2 mb-4">
         {categoryFilters.map((tab) => {
           const isActive = activeCategory === tab.key;
           return (
             <button
               key={tab.key}
               onClick={() => setActiveCategory(tab.key)}
-              className={`font-mono text-xs px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
+              className={`font-mono text-[12px] tracking-[0.01em] px-2.5 py-1.5 rounded-[4px] border transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-ctp-blue text-ctp-crust border-ctp-blue font-bold shadow-md shadow-ctp-blue/20"
-                  : "bg-ctp-surface0/60 hover:bg-ctp-surface1 text-ctp-subtext0 hover:text-ctp-text border-ctp-surface1/60"
+                  ? "bg-accent-subtle text-accent border-border font-medium"
+                  : "bg-surface-2 text-muted border-border-subtle hover:text-fg"
               }`}
             >
               {tab.label}
@@ -73,112 +178,31 @@ export default function Projects() {
         })}
       </div>
 
-      {/* Grid of Projects */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((proj) => (
-            <motion.div
-              layout
+      {/* Top unequal 60/40 feature cluster */}
+      {useFeaturedLayout && satellite && hermes && wifiCar && (
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-4 md:gap-6 mb-4 md:mb-6 items-start">
+          <ProjectCard proj={satellite} className="h-full" />
+          <div className="flex flex-col gap-4 md:gap-6">
+            <ProjectCard proj={hermes} />
+            <ProjectCard proj={wifiCar} />
+          </div>
+        </div>
+      )}
+
+      {/* Remaining projects — no empty cell in any filter state */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch">
+        {restProjects.map((proj, index) => {
+          const isOddLast =
+            restProjects.length % 2 === 1 && index === restProjects.length - 1;
+          return (
+            <ProjectCard
               key={proj.id}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
-              className="h-full"
-            >
-              <MangaCard className="bg-ctp-mantle/90 flex flex-col h-full justify-between p-6 sm:p-8">
-                <div>
-                  {/* Manga Panel Top Header */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-[10px] uppercase text-ctp-pink font-semibold tracking-wider">
-                      {proj.subtitle}
-                    </span>
-                    {proj.featured && (
-                      <Badge variant="peach" size="sm">
-                        <Sparkles className="w-3 h-3" />
-                        <span>FEATURED</span>
-                      </Badge>
-                    )}
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="font-display text-2xl font-bold text-ctp-text mb-3 leading-snug">
-                    {proj.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="font-sans text-sm text-ctp-subtext0 mb-4 leading-relaxed font-light">
-                    {proj.description}
-                  </p>
-
-                  {/* Architecture Summary Callout */}
-                  {proj.architectureSummary && (
-                    <div className="p-3 mb-5 bg-ctp-crust/80 border-l-2 border-ctp-mauve rounded-r-lg font-mono text-[11px] text-ctp-subtext1 leading-normal">
-                      <span className="text-ctp-mauve font-bold block mb-0.5">{"// ARCHITECTURE:"}</span>
-                      {proj.architectureSummary}
-                    </div>
-                  )}
-
-                  {/* Metrics Badges */}
-                  {proj.metrics && proj.metrics.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {proj.metrics.map((metric, i) => (
-                        <Badge key={i} variant="primary" size="sm">
-                          {metric}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Interactive Domain Visualizer Demos */}
-                  {proj.id === "satellite-gan" && <SSTVisualizer />}
-                  {proj.id === "manim-animation-engine" && <ManimVisualizer />}
-                </div>
-
-                <div>
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6 pt-4 border-t border-ctp-surface1/60">
-                    {proj.tech.map((t, i) => (
-                      <span
-                        key={i}
-                        className="font-mono text-[10px] px-2 py-0.5 bg-ctp-crust text-ctp-blue rounded border border-ctp-overlay0/20"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex items-center gap-4 font-mono text-xs">
-                    <a
-                      href={proj.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-ctp-mauve hover:text-ctp-pink transition-colors duration-200 uppercase font-semibold group"
-                    >
-                      <GithubIcon className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                      <span>Repository</span>
-                      <ExternalLink className="w-3.5 h-3.5 ml-0.5 opacity-70" />
-                    </a>
-
-                    {proj.demoUrl && (
-                      <a
-                        href={proj.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-ctp-blue hover:text-ctp-sky transition-colors duration-200 uppercase font-semibold"
-                      >
-                        <span>Live Preview</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </MangaCard>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+              proj={proj}
+              className={isOddLast ? "md:col-span-2" : "h-full"}
+            />
+          );
+        })}
+      </div>
     </section>
   );
 }

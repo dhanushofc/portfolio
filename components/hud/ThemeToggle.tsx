@@ -42,14 +42,14 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
   return (
     <button
       onClick={toggleTheme}
-      className={`flex items-center justify-center w-9 h-9 bg-ctp-surface0/80 hover:bg-ctp-surface1 text-ctp-text border border-ctp-surface1/60 rounded-full transition-all duration-200 cursor-pointer active:scale-95 ${className}`}
-      title={isLight ? "Switch to Mocha (Dark)" : "Switch to Latte (Light)"}
-      aria-label="Toggle Theme"
+      className={`flex items-center justify-center w-8 h-8 bg-surface-2 hover:border-border text-fg border border-border-subtle rounded-[4px] transition-colors cursor-pointer ${className}`}
+      title={isLight ? "Switch to INK_DARK" : "Switch to INK_LIGHT"}
+      aria-label={isLight ? "Switch to INK_DARK theme" : "Switch to INK_LIGHT theme"}
     >
       {isLight ? (
-        <Moon className="w-4 h-4 text-ctp-mauve hover:rotate-12 transition-transform duration-200" />
+        <Moon className="w-3.5 h-3.5 text-fg" />
       ) : (
-        <Sun className="w-4 h-4 text-ctp-peach hover:rotate-45 transition-transform duration-200" />
+        <Sun className="w-3.5 h-3.5 text-fg" />
       )}
     </button>
   );
