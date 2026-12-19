@@ -223,7 +223,6 @@ export const profileData: Profile = {
       tech: ["React", "Node.js", "Express", "Socket.IO", "MongoDB", "Tailwind CSS"],
       link: "https://github.com/dhanushofc/chat-app-frontend",
       demoUrl: "https://chat-app-frontend-liart-beta.vercel.app",
-      demoVideoUrl: "https://raw.githubusercontent.com/dhanushofc/chat-app-frontend/main/chat-demo.mp4",
       metrics: ["WebSocket Rooms", "JWT Auth", "MongoDB Persistence"],
       featured: true,
       architectureSummary:
@@ -306,8 +305,8 @@ export const profileData: Profile = {
     },
     {
       id: "incois-research",
-      title: "INCOIS Research Internship — SST Forecasting (Phase I & II)",
-      issuer: "Indian National Centre for Ocean Information Services (INCOIS)",
+      title: "INCOIS Research Internship",
+      issuer: "INCOIS",
       date: "Jan – Jun 2026",
       evidenceUrl: "https://github.com/dhanushofc/SatelliteGAN",
       evidenceLabel: "SatelliteGAN",

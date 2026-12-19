@@ -70,7 +70,7 @@ export default function About() {
             </h4>
             <ul className="space-y-1 text-[13px] text-fg">
               <li>Ship spatiotemporal forecasting models that hold up under evaluation.</li>
-              <li>Build fast, accessible full-stack systems and clear technical interfaces.</li>
+              <li>Turn research results into systems other people can run and check.</li>
               <li>Maintain reproducible ML pipelines and open-source simulation tooling.</li>
             </ul>
           </div>
@@ -86,31 +86,32 @@ export default function About() {
           {certifications.map((cert) => (
             <li
               key={cert.id}
-              className="py-2 border-b border-border-subtle flex items-baseline justify-between gap-3"
+              className="py-2 border-b border-border-subtle leading-[1.45]"
             >
-              <div className="min-w-0">
-                <span className="text-[14px] text-fg">{cert.title}</span>
-                <span className="text-muted mx-1.5" aria-hidden="true">·</span>
-                <span className="font-mono text-[13px] text-muted">{cert.issuer}</span>
-                {cert.evidenceUrl && cert.evidenceLabel && (
-                  <>
-                    <span className="text-muted mx-1.5" aria-hidden="true">·</span>
-                    <a
-                      href={cert.evidenceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[12px] text-accent hover:text-accent-hover transition-colors"
-                    >
-                      <span>{cert.evidenceLabel}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </>
-                )}
-              </div>
+              <span className="text-[14px] text-fg">{cert.title}</span>
+              <span className="text-muted mx-1.5" aria-hidden="true">·</span>
+              <span className="font-mono text-[13px] text-muted">{cert.issuer}</span>
               {cert.date && (
-                <span className="font-mono text-[13px] text-muted tabular-nums shrink-0">
-                  {cert.date}
-                </span>
+                <>
+                  <span className="text-muted mx-1.5" aria-hidden="true">·</span>
+                  <span className="font-mono text-[13px] text-muted tabular-nums">
+                    {cert.date}
+                  </span>
+                </>
+              )}
+              {cert.evidenceUrl && cert.evidenceLabel && (
+                <>
+                  <span className="text-muted mx-1.5" aria-hidden="true">·</span>
+                  <a
+                    href={cert.evidenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[12px] text-accent hover:text-accent-hover transition-colors whitespace-nowrap"
+                  >
+                    <span>{cert.evidenceLabel}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </>
               )}
             </li>
           ))}
