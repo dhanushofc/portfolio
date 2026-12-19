@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Menu, X, Terminal, FileText, Volume2, VolumeX, FileDown } from "lucide-react";
+import { Search, Menu, X, Terminal, FileText } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { usePlatform } from "@/hooks/usePlatform";
-import { soundFX } from "@/utils/audio";
 import { profileData } from "@/data/profile";
 
 interface NavbarProps {
@@ -16,12 +16,12 @@ interface NavbarProps {
 }
 
 const navSections = [
-  { id: "intro", label: "01 INTRO" },
-  { id: "about", label: "02 PROFILE" },
-  { id: "experience", label: "03 EXPERIENCE" },
-  { id: "projects", label: "04 PROJECTS" },
-  { id: "techstack", label: "05 STACK" },
-  { id: "contact", label: "06 CONTACT" },
+  { id: "about", label: "PROFILE" },
+  { id: "research", label: "RESEARCH" },
+  { id: "experience", label: "EXPERIENCE" },
+  { id: "projects", label: "PROJECTS" },
+  { id: "techstack", label: "STACK" },
+  { id: "contact", label: "CONTACT" },
 ];
 
 export default function Navbar({
@@ -30,12 +30,8 @@ export default function Navbar({
   onOpenExecutiveSummary,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const soundEnabled = useSyncExternalStore(
-    soundFX.subscribe,
-    soundFX.getSoundEnabled,
-    () => false
-  );
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const { shortcutLabel } = usePlatform();
 
   const activeSection = useScrollSpy(
@@ -45,18 +41,21 @@ export default function Navbar({
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const currentY = window.scrollY;
+      if (mobileMenuOpen) {
+        setHidden(false);
+      } else if (currentY > 120 && currentY > lastScrollY.current) {
+        setHidden(true);
+      } else if (currentY < lastScrollY.current || currentY <= 120) {
+        setHidden(false);
+      }
+      lastScrollY.current = currentY;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const toggleSound = () => {
-    soundFX.toggleSound();
-  };
+  }, [mobileMenuOpen]);
 
   const scrollTo = (id: string) => {
-    soundFX.playClick();
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
@@ -65,144 +64,104 @@ export default function Navbar({
   };
 
   return (
-    <header className="fixed top-4 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-40 pointer-events-none">
       <motion.nav
-        initial={{ y: -30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`pointer-events-auto flex items-center justify-between gap-2.5 px-4 py-2 rounded-full border transition-all duration-300 ${
-          isScrolled
-            ? "bg-ctp-crust/85 border-ctp-surface1/70 shadow-2xl backdrop-blur-md"
-            : "bg-ctp-surface0/60 border-ctp-surface1/40 backdrop-blur-sm shadow-lg"
-        } max-w-5xl w-full`}
+        initial={{ y: -56, opacity: 0 }}
+        animate={{ y: hidden ? -56 : 0, opacity: 1 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+        className="pointer-events-auto w-full h-14 bg-surface border-b border-border-subtle"
       >
-        {/* Brand / Logo Callout */}
-        <button
-          onClick={() => scrollTo("intro")}
-          className="flex items-center gap-2 font-mono text-xs font-bold text-ctp-text hover:text-ctp-blue transition-colors cursor-pointer group"
-        >
-          <span className="w-2 h-2 rounded-full bg-ctp-mauve group-hover:scale-125 transition-transform" />
-          <span className="tracking-widest">DHANUSH.G</span>
-        </button>
+        <div className="max-w-[1080px] mx-auto h-full px-5 md:px-6 flex items-center justify-between gap-4">
+          {/* Wordmark */}
+          <button
+            onClick={() => scrollTo("intro")}
+            className="font-mono text-[13px] font-medium uppercase tracking-[0.09em] text-fg hover:text-accent transition-colors cursor-pointer shrink-0"
+          >
+            DHANUSH.G
+          </button>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-0.5 font-mono text-[11px]">
-          {navSections.map((s) => {
-            const isActive = activeSection === s.id;
-            return (
+          {/* Desktop Navigation Links */}
+          <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] font-medium uppercase tracking-[0.09em]">
+            {navSections.map((s) => {
+              const isActive = activeSection === s.id;
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => scrollTo(s.id)}
+                  className={`py-1 transition-colors cursor-pointer ${
+                    isActive
+                      ? "text-accent"
+                      : "text-muted hover:text-fg"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2">
+            {/* Command Menu Trigger */}
+            <button
+              onClick={onOpenCommandMenu}
+              className="flex items-center gap-1.5 px-2.5 h-8 bg-surface-2 hover:border-border text-muted hover:text-fg border border-border-subtle rounded-[4px] font-mono text-[11px] transition-colors cursor-pointer"
+              title={`Search (${shortcutLabel})`}
+              aria-label="Open command menu"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Search</span>
+              <kbd className="hidden md:inline text-[11px] text-muted font-mono">
+                {shortcutLabel}
+              </kbd>
+            </button>
+
+            {/* Terminal Launcher */}
+            {onOpenTerminal && (
               <button
-                key={s.id}
-                onClick={() => scrollTo(s.id)}
-                className={`relative px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
-                  isActive
-                    ? "text-ctp-blue font-bold"
-                    : "text-ctp-subtext0 hover:text-ctp-text hover:bg-ctp-surface1/30"
-                }`}
+                onClick={onOpenTerminal}
+                className="hidden sm:flex items-center justify-center w-8 h-8 rounded-[4px] bg-surface-2 text-muted hover:text-fg border border-border-subtle transition-colors cursor-pointer"
+                title="Launch Terminal"
+                aria-label="Launch Terminal"
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavPill"
-                    className="absolute inset-0 bg-ctp-blue/15 border border-ctp-blue/30 rounded-full -z-10"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                {s.label}
+                <Terminal className="w-3.5 h-3.5" />
               </button>
-            );
-          })}
-        </div>
+            )}
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-1.5">
-          {/* Executive Summary Button */}
-          {onOpenExecutiveSummary && (
+            {/* Executive Modal Trigger */}
+            {onOpenExecutiveSummary && (
+              <button
+                onClick={onOpenExecutiveSummary}
+                className="hidden xl:flex items-center justify-center w-8 h-8 rounded-[4px] bg-surface-2 text-muted hover:text-fg border border-border-subtle transition-colors cursor-pointer"
+                title="Quick Dossier Preview"
+                aria-label="Quick Dossier Preview"
+              >
+                <FileText className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {/* Theme Toggle */}
+            <ThemeToggle />
+
+            {/* Resume — only accent-filled control */}
+            {profileData.links.resume && (
+              <Link
+                href={profileData.links.resume}
+                className="hidden md:inline-flex items-center h-8 px-3 rounded-[4px] bg-accent hover:bg-accent-hover text-on-accent font-mono text-[11px] font-medium uppercase tracking-[0.09em] transition-colors"
+              >
+                Resume
+              </Link>
+            )}
+
+            {/* Mobile Menu Button */}
             <button
-              onClick={() => {
-                soundFX.playClick();
-                onOpenExecutiveSummary();
-              }}
-              className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ctp-surface0/80 hover:bg-ctp-surface1 text-ctp-subtext0 hover:text-ctp-text border border-ctp-surface1/60 font-mono text-[11px] transition-colors cursor-pointer"
-              title="1-Page Executive Dossier (For Hiring Teams)"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-[4px] bg-surface-2 text-fg border border-border-subtle transition-colors cursor-pointer"
+              aria-label="Toggle Mobile Menu"
             >
-              <FileText className="w-3.5 h-3.5 text-ctp-peach" />
-              <span className="hidden xl:inline">Executive</span>
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
-          )}
-
-          {/* Direct Resume Link */}
-          {profileData.links.resume && (
-            <a
-              href={profileData.links.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => soundFX.playClick()}
-              className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ctp-surface0/80 hover:bg-ctp-surface1 text-ctp-subtext0 hover:text-ctp-text border border-ctp-surface1/60 font-mono text-[11px] transition-colors"
-              title="Download PDF Resume"
-            >
-              <FileDown className="w-3.5 h-3.5 text-ctp-sky" />
-              <span>Resume</span>
-            </a>
-          )}
-
-          {/* Terminal Launcher */}
-          {onOpenTerminal && (
-            <button
-              onClick={() => {
-                soundFX.playClick();
-                onOpenTerminal();
-              }}
-              className="hidden sm:flex items-center justify-center w-8 h-8 rounded-full bg-ctp-surface0 hover:bg-ctp-surface1 text-ctp-green border border-ctp-surface1/50 transition-colors cursor-pointer"
-              title="Launch Terminal Dossier"
-              aria-label="Launch Terminal"
-            >
-              <Terminal className="w-3.5 h-3.5" />
-            </button>
-          )}
-
-          {/* Sound Toggle */}
-          <button
-            onClick={toggleSound}
-            className={`flex items-center justify-center w-8 h-8 rounded-full border transition-colors cursor-pointer ${
-              soundEnabled
-                ? "bg-ctp-mauve/20 text-ctp-mauve border-ctp-mauve/40"
-                : "bg-ctp-surface0 text-ctp-overlay1 border-ctp-surface1/50 hover:text-ctp-text"
-            }`}
-            title={soundEnabled ? "Mute HUD Audio" : "Enable HUD Audio"}
-            aria-label="Toggle Sound"
-          >
-            {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-          </button>
-
-          {/* Command Menu Trigger with OS-Adaptive Shortcut Badge */}
-          <button
-            onClick={() => {
-              soundFX.playClick();
-              onOpenCommandMenu();
-            }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-ctp-surface0/90 hover:bg-ctp-surface1 text-ctp-subtext0 hover:text-ctp-text border border-ctp-surface1/60 rounded-full font-mono text-[11px] transition-all cursor-pointer"
-            title={`Search Commands (${shortcutLabel})`}
-          >
-            <Search className="w-3.5 h-3.5 text-ctp-mauve" />
-            <span className="hidden md:inline">Search</span>
-            <kbd className="text-[9px] bg-ctp-mantle text-ctp-sky px-1.5 py-0.5 rounded border border-ctp-surface1/70 font-mono font-semibold">
-              {shortcutLabel}
-            </kbd>
-          </button>
-
-          {/* Theme Toggle */}
-          <ThemeToggle />
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => {
-              soundFX.playClick();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full bg-ctp-surface0 text-ctp-text border border-ctp-surface1/60 transition-colors cursor-pointer"
-            aria-label="Toggle Mobile Menu"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          </div>
         </div>
       </motion.nav>
 
@@ -210,39 +169,47 @@ export default function Navbar({
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-18 inset-x-4 max-w-md mx-auto pointer-events-auto bg-ctp-base/95 border-2 border-ctp-surface1/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl z-50 manga-border lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16 }}
+            className="pointer-events-auto lg:hidden fixed top-14 inset-x-0 bg-surface border-b border-border px-5 py-4 z-50"
           >
-            <div className="flex flex-col gap-1.5 font-mono text-xs">
+            <div className="flex flex-col font-mono text-[12px] uppercase tracking-[0.09em]">
               {navSections.map((s) => (
                 <button
                   key={s.id}
                   onClick={() => scrollTo(s.id)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl transition-colors cursor-pointer flex items-center justify-between ${
+                  className={`w-full text-left py-2.5 border-b border-border-subtle last:border-b-0 transition-colors cursor-pointer ${
                     activeSection === s.id
-                      ? "bg-ctp-blue/15 text-ctp-blue font-bold border border-ctp-blue/30"
-                      : "text-ctp-text hover:bg-ctp-surface1/40"
+                      ? "text-accent font-medium"
+                      : "text-fg hover:text-accent"
                   }`}
                 >
-                  <span>{s.label}</span>
-                  {activeSection === s.id && <span className="text-ctp-sky text-[10px]">ACTIVE</span>}
+                  {s.label}
                 </button>
               ))}
 
-              <div className="pt-2 mt-2 border-t border-ctp-surface1/60 flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-3 mt-2 border-t border-border-subtle flex flex-wrap items-center gap-3">
+                {profileData.links.resume && (
+                  <Link
+                    href={profileData.links.resume}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center px-3 py-1.5 rounded-[4px] bg-accent hover:bg-accent-hover text-on-accent font-mono text-[11px] font-medium"
+                  >
+                    Resume
+                  </Link>
+                )}
                 {onOpenExecutiveSummary && (
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
                       onOpenExecutiveSummary();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-ctp-peach font-mono text-xs"
+                    className="inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-fg font-mono text-[11px] cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>Executive View</span>
+                    <span>Summary</span>
                   </button>
                 )}
                 {onOpenTerminal && (
@@ -251,22 +218,11 @@ export default function Navbar({
                       setMobileMenuOpen(false);
                       onOpenTerminal();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-ctp-green font-mono text-xs"
+                    className="inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-fg font-mono text-[11px] cursor-pointer"
                   >
                     <Terminal className="w-3.5 h-3.5" />
-                    <span>Terminal CLI</span>
+                    <span>Terminal</span>
                   </button>
-                )}
-                {profileData.links.resume && (
-                  <a
-                    href={profileData.links.resume}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-ctp-sky font-mono text-xs"
-                  >
-                    <FileDown className="w-3.5 h-3.5" />
-                    <span>Resume</span>
-                  </a>
                 )}
               </div>
             </div>

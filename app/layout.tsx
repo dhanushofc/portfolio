@@ -23,44 +23,42 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1e1e2e" },
-    { media: "(prefers-color-scheme: light)", color: "#eff1f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1117" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dhanushginkala.dev"),
-  title: `${profileData.name} | Deep Learning & Full-Stack Systems Engineer`,
+  metadataBase: new URL("https://portfolio-eta-woad-62.vercel.app"),
+  title: `${profileData.name} | AI/ML Engineer`,
   description: profileData.bio,
   keywords: [
     "Dhanush Ginkala",
+    "AI/ML Engineer",
     "Deep Learning",
-    "Computer Vision",
     "SatelliteGAN",
     "INCOIS",
     "IFHE",
     "Manim",
     "ConvLSTM",
-    "Spatiotemporal Forecasting",
-    "Full-Stack Developer",
-    "Next.js Portfolio",
-    "Catppuccin",
+    "Time-Series Forecasting",
+    "Model Evaluation",
   ],
   authors: [{ name: profileData.name, url: profileData.links.github }],
   creator: profileData.name,
   openGraph: {
     type: "profile",
     locale: "en_US",
-    url: "https://dhanushginkala.dev",
-    title: `${profileData.name} | Deep Learning & Full-Stack Systems Engineer`,
+    url: "https://portfolio-eta-woad-62.vercel.app",
+    title: `${profileData.name} | AI/ML Engineer`,
     description: profileData.tagline,
-    siteName: `${profileData.name} Dossier`,
+    siteName: `${profileData.name}`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profileData.name} | Deep Learning & Full-Stack Engineer`,
+    title: `${profileData.name} | AI/ML Engineer`,
     description: profileData.tagline,
   },
   robots: {
@@ -74,14 +72,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // JSON-LD structured schema for search engines
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profileData.name,
-    jobTitle: "Deep Learning & Full-Stack Systems Engineer",
+    jobTitle: "AI/ML Engineer",
     description: profileData.bio,
-    url: "https://dhanushginkala.dev",
+    url: "https://portfolio-eta-woad-62.vercel.app",
     sameAs: [
       profileData.links.github,
       profileData.links.linkedin,
@@ -92,13 +89,13 @@ export default function RootLayout({
     },
     knowsAbout: [
       "Deep Learning",
-      "Computer Vision",
-      "Spatiotemporal Forecasting",
-      "Full-Stack Web Development",
+      "Time-Series Forecasting",
+      "Model Evaluation",
+      "Foundation Models",
       "PyTorch",
-      "React",
-      "Next.js",
       "Python",
+      "SQL",
+      "React",
     ],
   };
 
@@ -134,7 +131,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-ctp-base text-ctp-text">
+      <body className="min-h-full flex flex-col font-sans bg-base text-fg">
         {children}
       </body>
     </html>

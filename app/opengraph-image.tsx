@@ -20,31 +20,31 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#1e1e2e",
+          backgroundColor: "#0D1117",
           padding: "60px 80px",
           fontFamily: "sans-serif",
-          border: "4px solid #45475a",
+          border: "2px solid #262C35",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <div
             style={{
-              width: "16px",
-              height: "16px",
+              width: "10px",
+              height: "10px",
               borderRadius: "9999px",
-              backgroundColor: "#cba6f7",
+              backgroundColor: "#7C9BFF",
             }}
           />
           <span
             style={{
-              fontSize: "20px",
-              color: "#cba6f7",
+              fontSize: "18px",
+              color: "#8B949E",
               fontFamily: "monospace",
-              letterSpacing: "4px",
+              letterSpacing: "3px",
               textTransform: "uppercase",
             }}
           >
-            SCENE 01 // SYSTEMS_DOSSIER
+            TECHNICAL DOSSIER
           </span>
         </div>
 
@@ -52,21 +52,21 @@ export default async function Image() {
           <h1
             style={{
               fontSize: "64px",
-              fontWeight: 900,
-              color: "#cdd6f4",
+              fontWeight: 600,
+              color: "#E6EDF3",
               margin: 0,
-              lineHeight: 1.1,
+              lineHeight: 1.05,
+              letterSpacing: "-2px",
             }}
           >
             {profileData.name}
           </h1>
           <p
             style={{
-              fontSize: "28px",
-              fontWeight: 600,
-              color: "#89b4fa",
+              fontSize: "26px",
+              fontWeight: 500,
+              color: "#7C9BFF",
               margin: 0,
-              letterSpacing: "1px",
             }}
           >
             {profileData.roleLine}
@@ -74,7 +74,7 @@ export default async function Image() {
           <p
             style={{
               fontSize: "20px",
-              color: "#a6adc8",
+              color: "#8B949E",
               margin: 0,
               maxWidth: "900px",
             }}
@@ -89,15 +89,15 @@ export default async function Image() {
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
-            borderTop: "2px solid #313244",
+            borderTop: "1px solid #262C35",
             paddingTop: "24px",
             fontFamily: "monospace",
             fontSize: "16px",
-            color: "#bac2de",
+            color: "#8B949E",
           }}
         >
-          <span>INCOIS RESEARCH · SKILLBANC CONTRIBUTOR · IFHE</span>
-          <span style={{ color: "#a6e3a1" }}>STATUS: AVAILABLE</span>
+          <span>INCOIS · SKILLBANC · IFHE HYDERABAD (CGPA 8.56 / 10)</span>
+          <span style={{ color: "#3FB950" }}>0.1196 °C RMSE</span>
         </div>
       </div>
     ),

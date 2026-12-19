@@ -13,19 +13,17 @@ interface ModalProps {
 }
 
 export default function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps) {
-  // Prevent scrolling when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  // Handle ESC key press
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -39,51 +37,42 @@ export default function Modal({ isOpen, onClose, title, subtitle, children }: Mo
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 print:static print:p-0">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ctp-crust/80 backdrop-blur-md"
+            className="fixed inset-0 bg-base/85 print:hidden"
           />
 
-          {/* Modal Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-3xl max-h-[85vh] bg-ctp-base border-2 border-ctp-surface1 rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 manga-border"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="relative w-full max-w-3xl max-h-[88vh] bg-surface border border-border rounded-[4px] overflow-hidden flex flex-col z-10 print:max-h-none print:border-0 print:bg-base"
           >
-            {/* Corner Bracket Accents */}
-            <span className="absolute top-2 left-2 text-[10px] font-mono text-ctp-sky select-none pointer-events-none">┌</span>
-            <span className="absolute top-2 right-2 text-[10px] font-mono text-ctp-sky select-none pointer-events-none">┐</span>
-            <span className="absolute bottom-2 left-2 text-[10px] font-mono text-ctp-sky select-none pointer-events-none">└</span>
-            <span className="absolute bottom-2 right-2 text-[10px] font-mono text-ctp-sky select-none pointer-events-none">┘</span>
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-ctp-surface1/60 bg-ctp-mantle/80">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border-subtle bg-surface print:hidden">
               <div>
                 {subtitle && (
-                  <span className="font-mono text-[10px] uppercase text-ctp-pink tracking-widest block">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.09em] text-muted block mb-1">
                     {subtitle}
                   </span>
                 )}
-                <h3 className="font-display text-lg font-bold text-ctp-text">{title}</h3>
+                <h3 className="font-sans text-fg">{title}</h3>
               </div>
               <button
                 onClick={onClose}
-                className="p-1.5 text-ctp-subtext0 hover:text-ctp-text hover:bg-ctp-surface0 rounded-lg transition-colors cursor-pointer"
-                title="Close Modal (Esc)"
+                className="p-2 text-muted hover:text-fg hover:bg-surface-2 rounded-[4px] transition-colors cursor-pointer"
+                title="Close (Esc)"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Scrollable Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(85vh-120px)] manga-scrollbar">
+            <div className="p-6 overflow-y-auto max-h-[calc(88vh-80px)] dossier-scrollbar print:p-0 print:max-h-none print:overflow-visible">
               {children}
             </div>
           </motion.div>
